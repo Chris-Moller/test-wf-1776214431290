@@ -1,0 +1,85 @@
+{
+  "quality": "skip",
+  "tasks": [
+    {
+      "id": "main",
+      "title": "Create styled Hello World index.html",
+      "description": "Create a single index.html file with an editorial dark design featuring a 'Hello World' heading styled with Space Grotesk font, dark background, and cyan accent.",
+      "acceptance_criteria": "index.html exists at the project root and contains a visible 'Hello World' heading with intentional styling.",
+      "claudeMd": "# Project Context\n\nYou are creating a single `index.html` file in a bare repo (no framework, no build tools).\n\n## Design Direction: Editorial Dark\n\n- **Fonts**: Space Grotesk (display/heading, 700 weight) + Inter (body, 400). Load from Google Fonts CDN.\n- **Background**: `#0a0a0a` (near-black)\n- **Heading color**: `#ededed` (off-white)\n- **Accent**: `#22d3ee` (cyan) — use as an underline or glow element beneath the heading\n- **Layout**: full-viewport flex centering. Add a subtle radial gradient glow (`rgba(34,211,238,0.15)`) behind the heading for depth.\n- **Heading**: `<h1>Hello World</h1>` — large (clamp(3rem, 8vw, 6rem)), letter-spacing -0.02em, slight left offset or asymmetric padding to avoid generic centered look.\n- **Body**: minimal — maybe a single muted subtitle line beneath (`#666`) saying something like the repo name or a tagline. Keep it tasteful.\n\n## Constraints\n- Single file. All CSS in a `<style>` block in `<head>`.\n- No JavaScript.\n- No external CSS files.\n- Include `<meta charset>`, `<meta viewport>`, proper `<title>`.\n- Use semantic HTML (`<main>`, `<h1>`).\n\n## Anti-patterns to avoid\n- No Inter/system-ui as heading font (that's the body font)\n- No purple gradients\n- No rounded card containers\n- No emoji in the HTML",
+      "checklist": [
+        {
+          "id": "t1",
+          "description": "index.html exists at project root with valid HTML5 structure",
+          "steps": [
+            "Create index.html in the project root directory",
+            "Include <!DOCTYPE html>, <html lang='en'>, <head> with charset and viewport meta, <body>",
+            "Verify file exists with ls"
+          ],
+          "passes": false
+        },
+        {
+          "id": "t2",
+          "description": "Hello World heading is visible with editorial dark styling",
+          "steps": [
+            "Add <h1>Hello World</h1> inside a <main> element",
+            "Add <style> block with dark background (#0a0a0a), Space Grotesk heading font, off-white text (#ededed), cyan accent (#22d3ee)",
+            "Add Google Fonts link for Space Grotesk and Inter",
+            "Style heading with clamp-based responsive font size and tight letter-spacing"
+          ],
+          "passes": false
+        }
+      ],
+      "quality_checklist": [
+        {
+          "id": "q1",
+          "description": "HTML is valid, semantic, and contains no unnecessary elements",
+          "steps": [
+            "Check that only semantic elements are used (main, h1, p — no unnecessary divs)",
+            "Verify no inline styles — all CSS in the style block"
+          ],
+          "passes": false
+        }
+      ]
+    }
+  ],
+  "integration": null,
+  "verification": {
+    "buildCommand": null,
+    "runCommand": "npx serve . -l 3000",
+    "readySignal": "Accepting connections",
+    "appType": "web",
+    "port": 3000,
+    "checks": [
+      {
+        "id": "v1",
+        "description": "Page loads with dark background and visible Hello World heading",
+        "steps": [
+          "browser_navigate to http://localhost:3000",
+          "browser_take_screenshot",
+          "Verify screenshot shows dark background (near-black) with large 'Hello World' text in off-white/light color"
+        ],
+        "passes": false
+      },
+      {
+        "id": "v2",
+        "description": "Hello World text is present in the DOM as an h1 element",
+        "steps": [
+          "browser_navigate to http://localhost:3000",
+          "browser_snapshot_accessibility to inspect DOM structure",
+          "Verify an h1 element with text 'Hello World' is present"
+        ],
+        "passes": false
+      },
+      {
+        "id": "v3",
+        "description": "No JavaScript errors in console",
+        "steps": [
+          "browser_console_messages",
+          "Verify no error-level messages"
+        ],
+        "passes": false
+      }
+    ]
+  }
+}
