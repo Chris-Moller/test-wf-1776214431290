@@ -16,7 +16,7 @@
             "Include <!DOCTYPE html>, <html lang='en'>, <head> with charset and viewport meta, <body>",
             "Verify file exists with ls"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": "t2",
@@ -27,7 +27,7 @@
             "Add Google Fonts link for Space Grotesk and Inter",
             "Style heading with clamp-based responsive font size and tight letter-spacing"
           ],
-          "passes": false
+          "passes": true
         }
       ],
       "quality_checklist": [
@@ -38,7 +38,7 @@
             "Check that only semantic elements are used (main, h1, p — no unnecessary divs)",
             "Verify no inline styles — all CSS in the style block"
           ],
-          "passes": false
+          "passes": true
         }
       ]
     }

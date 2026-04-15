@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      background: #0a0a0a;
+      color: #ededed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      padding: 2rem 3rem 2rem 6vw;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ededed;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 60%;
+      height: 3px;
+      background: #22d3ee;
+      margin-top: 0.4em;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+    }
+
+    main::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      margin-top: 1.2em;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello World</h1>
+    <p class="subtitle">workspace-aef263bd</p>
+  </main>
+</body>
+</html>
